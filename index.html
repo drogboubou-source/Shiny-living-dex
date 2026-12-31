@@ -3034,66 +3034,55 @@ button.capture-control{width:100%;text-align:left;font:inherit;color:inherit;cur
   .grid .card.pokemon-row.caught > .row-sprite { grid-row:1 / 4; }
 }
 
-/* Alignement commun à toutes les lignes du Pokédex. */
-.grid { container-type:inline-size; }
+
+/* Lignes compactes et statut près du nom. */
 .grid .card.pokemon-row {
   box-sizing:border-box !important;
-  height:68px !important;
-  min-height:68px !important;
-  max-height:68px !important;
-  grid-template-columns:58px 48px minmax(90px,1fr) minmax(65px,.65fr) 92px 155px;
-  grid-template-rows:minmax(0,1fr);
-  align-items:center;
-  column-gap:10px;
-  row-gap:0;
-  padding:6px 12px !important;
+  height:auto !important; min-height:58px !important; max-height:none !important;
+  grid-template-columns:58px 48px minmax(100px,1fr) minmax(65px,.6fr) 92px 90px;
+  grid-template-rows:auto; align-items:center; gap:0 10px;
+  padding:5px 12px !important;
 }
 .grid .card.pokemon-row > .row-number { grid-area:1 / 1; align-self:center; line-height:1.15; }
 .grid .card.pokemon-row > .row-sprite { grid-area:1 / 2; justify-self:center; align-self:center; }
 .grid .card.pokemon-row > .row-name {
-  grid-area:1 / 3; min-width:0; overflow:hidden; text-overflow:ellipsis;
-  white-space:nowrap; align-self:center; line-height:1.25;
+  grid-area:1 / 3; display:flex; align-items:center; flex-wrap:wrap; gap:4px 8px;
+  min-width:0; line-height:1.2;
+}
+.row-name-text { overflow-wrap:anywhere; }
+.grid .card.pokemon-row .row-status {
+  box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center;
+  flex:none; height:21px; padding:0 8px; line-height:1; white-space:nowrap; font-size:10px;
 }
 .grid .card.pokemon-row > .row-stage {
   grid-area:1 / 4; min-width:0; overflow:hidden; text-overflow:ellipsis;
-  white-space:nowrap; align-self:center; line-height:1.2;
+  white-space:nowrap; align-self:center;
 }
 .grid .card.pokemon-row > .row-types { grid-area:1 / 5; justify-self:start; align-self:center; }
-.grid .card.pokemon-row > .row-capture-status {
-  grid-area:1 / 6; justify-self:start; align-self:center; min-width:0;
-  display:flex; align-items:center; flex-wrap:nowrap; gap:6px;
-}
-.grid .card.pokemon-row .row-status {
-  box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center;
-  flex:none; height:23px; padding:0 8px; line-height:1; white-space:nowrap;
-}
-.grid .card.pokemon-row .row-method { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.grid .card.pokemon-row .row-chance { line-height:1.1; }
+.grid .card.pokemon-row > .row-capture-status { grid-area:1 / 6; justify-self:start; align-self:center; }
+.grid .card.pokemon-row .row-method { font-size:11px; }
 @container (max-width:650px) {
-  .grid .card.pokemon-row, .grid .card.pokemon-row.caught {
-    grid-template-columns:46px 40px minmax(0,1fr) max-content;
-    grid-template-rows:1fr 1fr;
-    gap:0 6px;
-    padding:5px 7px !important;
+  .grid .card.pokemon-row {
+    min-height:54px !important; grid-template-columns:42px 38px minmax(0,1fr) max-content;
+    grid-template-rows:auto auto; gap:0 6px; padding:5px 7px !important;
   }
-  .grid .card.pokemon-row > .row-number { grid-area:1 / 1 / 3 / 2; }
-  .grid .card.pokemon-row > .row-sprite,
-  .grid .card.pokemon-row.caught > .row-sprite { grid-area:1 / 2 / 3 / 3; width:38px !important; height:38px !important; }
-  .grid .card.pokemon-row > .row-name,
-  .grid .card.pokemon-row.caught > .row-name { grid-area:1 / 3; align-self:end; font-size:13px; }
-  .grid .card.pokemon-row > .row-stage,
-  .grid .card.pokemon-row.caught > .row-stage { grid-area:2 / 3; align-self:start; font-size:10px; }
+  .grid .card.pokemon-row > .row-number { grid-area:1 / 1 / 3 / 2; font-size:10px; }
+  .grid .card.pokemon-row > .row-sprite { grid-area:1 / 2 / 3 / 3; width:38px !important; height:38px !important; }
+  .grid .card.pokemon-row > .row-name { grid-area:1 / 3; align-self:end; font-size:13px; }
+  .grid .card.pokemon-row > .row-stage { grid-area:2 / 3; align-self:start; font-size:10px; }
   .grid .card.pokemon-row > .row-types { grid-area:2 / 4; justify-self:end; align-self:center; }
-  .grid .card.pokemon-row > .row-capture-status,
-  .grid .card.pokemon-row.caught > .row-capture-status {
-    grid-area:1 / 4; justify-self:end; align-self:center; gap:4px;
-  }
-  .grid .card.pokemon-row .row-status { height:20px; font-size:9px; padding:0 6px; }
-  .grid .card.pokemon-row .row-method { font-size:9px; max-width:76px; }
+  .grid .card.pokemon-row > .row-capture-status { grid-area:1 / 4; justify-self:end; align-self:center; }
+  .grid .card.pokemon-row .row-status { height:18px; font-size:9px; padding:0 5px; }
+  .grid .card.pokemon-row .row-method, .grid .card.pokemon-row .row-chance { font-size:9px; }
   .grid .card.pokemon-row .row-types .type-pill { width:34px; height:13px; }
   .grid .card.pokemon-row .row-types .type-pill img { width:34px; max-height:13px; }
-  .grid .card.pokemon-row > .row-number { font-size:10px; }
-  .grid .card.pokemon-row .row-chance { font-size:9px; }
+}
+
+.grid { container-type:inline-size; }
+@container (max-width:650px) {
+  .grid .card.pokemon-row.caught > .row-sprite { grid-area:1 / 2 / 3 / 3; }
+  .grid .card.pokemon-row.caught > .row-stage { grid-area:2 / 3; }
+  .grid .card.pokemon-row.caught > .row-capture-status { grid-area:1 / 4; justify-self:end; }
 }
 </style>
 </head>
@@ -5742,10 +5731,10 @@ function renderPokemonRow({ id, name, number, stage, spriteUrl, shiny, types, pr
   const methodLabel = captured ? `<span class="row-method" title="Méthode de shasse">${method?.shortLabel || 'Méthode inconnue'}</span>` : '';
   return `<span class="row-number">N°${String(number).padStart(4, '0')}${chanceLabel}</span>
     <span class="row-sprite"><img src="${spriteUrl}" alt="" loading="lazy" onerror="handlePokemonSpriteError(this, ${id}, ${shiny})"></span>
-    <span class="row-name">${name}</span>
+    <span class="row-name"><span class="row-name-text">${name}</span><span class="row-status ${status[1]}">${status[0]}</span></span>
     <span class="row-stage">${stage}</span>
     <span class="row-types">${renderTypeBadgesForTypes(types)}</span>
-    <span class="row-capture-status"><span class="row-status ${status[1]}">${status[0]}</span>${methodLabel}</span>`;
+    <span class="row-capture-status">${methodLabel}</span>`;
 }
 
 function createRegionalOriginalCard(id) {

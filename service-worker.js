@@ -1,5 +1,5 @@
-const CACHE_NAME = 'shiny-living-dex-v317';
-const RUNTIME_CACHE = 'shiny-living-dex-runtime-v317';
+const CACHE_NAME = 'shiny-living-dex-v318';
+const RUNTIME_CACHE = 'shiny-living-dex-runtime-v318';
 const OFFLINE_URL = './index.html';
 const APP_SHELL = [
   './',
