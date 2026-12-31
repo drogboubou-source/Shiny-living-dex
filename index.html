@@ -3033,6 +3033,68 @@ button.capture-control{width:100%;text-align:left;font:inherit;color:inherit;cur
   .grid .card.pokemon-row.caught > .row-stage { grid-column:3 / 5; grid-row:3; }
   .grid .card.pokemon-row.caught > .row-sprite { grid-row:1 / 4; }
 }
+
+/* Alignement commun à toutes les lignes du Pokédex. */
+.grid { container-type:inline-size; }
+.grid .card.pokemon-row {
+  box-sizing:border-box !important;
+  height:68px !important;
+  min-height:68px !important;
+  max-height:68px !important;
+  grid-template-columns:58px 48px minmax(90px,1fr) minmax(65px,.65fr) 92px 155px;
+  grid-template-rows:minmax(0,1fr);
+  align-items:center;
+  column-gap:10px;
+  row-gap:0;
+  padding:6px 12px !important;
+}
+.grid .card.pokemon-row > .row-number { grid-area:1 / 1; align-self:center; line-height:1.15; }
+.grid .card.pokemon-row > .row-sprite { grid-area:1 / 2; justify-self:center; align-self:center; }
+.grid .card.pokemon-row > .row-name {
+  grid-area:1 / 3; min-width:0; overflow:hidden; text-overflow:ellipsis;
+  white-space:nowrap; align-self:center; line-height:1.25;
+}
+.grid .card.pokemon-row > .row-stage {
+  grid-area:1 / 4; min-width:0; overflow:hidden; text-overflow:ellipsis;
+  white-space:nowrap; align-self:center; line-height:1.2;
+}
+.grid .card.pokemon-row > .row-types { grid-area:1 / 5; justify-self:start; align-self:center; }
+.grid .card.pokemon-row > .row-capture-status {
+  grid-area:1 / 6; justify-self:start; align-self:center; min-width:0;
+  display:flex; align-items:center; flex-wrap:nowrap; gap:6px;
+}
+.grid .card.pokemon-row .row-status {
+  box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center;
+  flex:none; height:23px; padding:0 8px; line-height:1; white-space:nowrap;
+}
+.grid .card.pokemon-row .row-method { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.grid .card.pokemon-row .row-chance { line-height:1.1; }
+@container (max-width:650px) {
+  .grid .card.pokemon-row, .grid .card.pokemon-row.caught {
+    grid-template-columns:46px 40px minmax(0,1fr) max-content;
+    grid-template-rows:1fr 1fr;
+    gap:0 6px;
+    padding:5px 7px !important;
+  }
+  .grid .card.pokemon-row > .row-number { grid-area:1 / 1 / 3 / 2; }
+  .grid .card.pokemon-row > .row-sprite,
+  .grid .card.pokemon-row.caught > .row-sprite { grid-area:1 / 2 / 3 / 3; width:38px !important; height:38px !important; }
+  .grid .card.pokemon-row > .row-name,
+  .grid .card.pokemon-row.caught > .row-name { grid-area:1 / 3; align-self:end; font-size:13px; }
+  .grid .card.pokemon-row > .row-stage,
+  .grid .card.pokemon-row.caught > .row-stage { grid-area:2 / 3; align-self:start; font-size:10px; }
+  .grid .card.pokemon-row > .row-types { grid-area:2 / 4; justify-self:end; align-self:center; }
+  .grid .card.pokemon-row > .row-capture-status,
+  .grid .card.pokemon-row.caught > .row-capture-status {
+    grid-area:1 / 4; justify-self:end; align-self:center; gap:4px;
+  }
+  .grid .card.pokemon-row .row-status { height:20px; font-size:9px; padding:0 6px; }
+  .grid .card.pokemon-row .row-method { font-size:9px; max-width:76px; }
+  .grid .card.pokemon-row .row-types .type-pill { width:34px; height:13px; }
+  .grid .card.pokemon-row .row-types .type-pill img { width:34px; max-height:13px; }
+  .grid .card.pokemon-row > .row-number { font-size:10px; }
+  .grid .card.pokemon-row .row-chance { font-size:9px; }
+}
 </style>
 </head>
 <body>
