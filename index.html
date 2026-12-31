@@ -2980,6 +2980,42 @@ button.capture-control{width:100%;text-align:left;font:inherit;color:inherit;cur
   .grid .card.pokemon-row .row-types .type-pill { width:34px; height:13px; }
   .grid .card.pokemon-row .row-types .type-pill img { width:34px; max-height:13px; }
 }
+
+/* Les captures shiny restent repérables pendant le défilement. */
+.grid .card.pokemon-row.caught,
+.grid .card.pokemon-row.caught:nth-of-type(even) {
+  background: linear-gradient(90deg, #39264e 0%, #2c243c 32%, #242332 100%) !important;
+  border-left: 4px solid #d38bff !important;
+  border-top-color: #70498e !important;
+  border-right-color: #70498e !important;
+  border-bottom-color: #70498e !important;
+}
+.grid .card.pokemon-row.caught .row-name { color:#f0d7ff; }
+.grid .card.pokemon-row.caught .row-sprite {
+  background:radial-gradient(circle, #7745a0 0%, #432b62 65%, #35244b 100%);
+  box-shadow:inset 0 0 0 1px #8056a1;
+}
+.grid .card.pokemon-row.caught .row-sprite img {
+  filter:drop-shadow(0 0 4px rgba(216,145,255,.55));
+}
+.grid .card.pokemon-row.caught .row-status {
+  display:inline-flex; align-items:center; gap:5px;
+  color:#fff; background:#8139bd; border:1px solid #bc80ef;
+  font-weight:800; letter-spacing:.3px;
+}
+.grid .card.pokemon-row.caught .row-status::before { content:'✦'; color:#f5d6ff; }
+.grid .card.pokemon-row.caught.perfect .row-status {
+  color:#241900; background:#ffd66b; border-color:#ffe7a3;
+}
+.grid .card.pokemon-row.caught.perfect .row-status::before { color:#684500; }
+.grid .card.pokemon-row.caught:hover,
+.grid .card.pokemon-row.caught:focus-visible {
+  background:linear-gradient(90deg, #49305f, #30283f 60%, #292636) !important;
+  border-color:#d38bff !important;
+}
+@media (max-width:650px) {
+  .grid .card.pokemon-row.caught .row-status { gap:3px; }
+}
 </style>
 </head>
 <body>
