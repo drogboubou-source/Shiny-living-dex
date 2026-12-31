@@ -3016,6 +3016,23 @@ button.capture-control{width:100%;text-align:left;font:inherit;color:inherit;cur
 @media (max-width:650px) {
   .grid .card.pokemon-row.caught .row-status { gap:3px; }
 }
+
+.grid .card.pokemon-row > .row-number { display:flex; flex-direction:column; gap:3px; }
+.pokemon-row .row-chance { color:#d5a5ff; font-size:11px; font-weight:700; font-variant-numeric:tabular-nums; }
+.pokemon-row .row-capture-status { display:flex; align-items:center; gap:7px; flex-wrap:nowrap; }
+.pokemon-row .row-method { color:#cbb6df; font-size:11px; font-weight:600; white-space:nowrap; }
+@media (min-width:651px) {
+  .grid .card.pokemon-row { grid-template-columns:52px 52px minmax(95px,1fr) minmax(65px,.65fr) 92px minmax(145px,auto); }
+}
+@media (max-width:650px) {
+  .pokemon-row .row-chance { font-size:9px; }
+  .pokemon-row .row-capture-status { grid-column:4; grid-row:2; justify-self:end; gap:4px; }
+  .pokemon-row .row-method { font-size:9px; }
+  .grid .card.pokemon-row.caught { grid-template-columns:38px 40px minmax(0,1fr) auto; }
+  .grid .card.pokemon-row.caught > .row-capture-status { grid-column:3 / 5; grid-row:2; justify-self:start; }
+  .grid .card.pokemon-row.caught > .row-stage { grid-column:3 / 5; grid-row:3; }
+  .grid .card.pokemon-row.caught > .row-sprite { grid-row:1 / 4; }
+}
 </style>
 </head>
 <body>
@@ -5655,12 +5672,18 @@ function bindMissingCardReveal(card) {
 
 function renderPokemonRow({ id, name, number, stage, spriteUrl, shiny, types, progress: p, hunting, unavailable }) {
   const status = unavailable ? ['Indisponible', 'unavailable'] : p.caught && p.perfect ? ['Parfait', 'perfect'] : hunting ? ['En cours', 'hunting'] : p.caught ? ['Shiny', 'shiny'] : ['Manquant', 'missing'];
-  return `<span class="row-number">N°${String(number).padStart(4, '0')}</span>
+  const captured = !!p.caught && !unavailable;
+  const method = captured && ALL_HUNT_METHODS[p.huntMethod] ? ALL_HUNT_METHODS[p.huntMethod] : null;
+  const encounters = Math.max(0, parseInt(p.encounters) || 0);
+  const chance = method?.odds && encounters > 0 ? getCumulativeShinyChance(encounters, method.odds) : null;
+  const chanceLabel = chance === null ? '' : `<small class="row-chance" title="Chance cumulée d’obtenir au moins un shiny après ${encounters} rencontres">${formatPercent(chance)}</small>`;
+  const methodLabel = captured ? `<span class="row-method" title="Méthode de shasse">${method?.shortLabel || 'Méthode inconnue'}</span>` : '';
+  return `<span class="row-number">N°${String(number).padStart(4, '0')}${chanceLabel}</span>
     <span class="row-sprite"><img src="${spriteUrl}" alt="" loading="lazy" onerror="handlePokemonSpriteError(this, ${id}, ${shiny})"></span>
     <span class="row-name">${name}</span>
     <span class="row-stage">${stage}</span>
     <span class="row-types">${renderTypeBadgesForTypes(types)}</span>
-    <span class="row-status ${status[1]}">${status[0]}</span>`;
+    <span class="row-capture-status"><span class="row-status ${status[1]}">${status[0]}</span>${methodLabel}</span>`;
 }
 
 function createRegionalOriginalCard(id) {
