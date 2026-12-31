@@ -3084,6 +3084,29 @@ button.capture-control{width:100%;text-align:left;font:inherit;color:inherit;cur
   .grid .card.pokemon-row.caught > .row-stage { grid-area:2 / 3; }
   .grid .card.pokemon-row.caught > .row-capture-status { grid-area:1 / 4; justify-self:end; }
 }
+
+/* Mise en évidence des shasses en cours. */
+.grid .card.pokemon-row.hunting:not(.caught),
+.grid .card.pokemon-row.hunting:not(.caught):nth-of-type(even) {
+  background:linear-gradient(90deg, #173c59 0%, #203248 42%, #242b38 100%) !important;
+  border:1px solid #438ec3 !important;
+  border-left:4px solid #59c7ff !important;
+  box-shadow:inset 3px 0 9px rgba(70,183,255,.18), 0 0 9px rgba(70,183,255,.22) !important;
+}
+.grid .card.pokemon-row.hunting:not(.caught) .row-name-text { color:#bce9ff; }
+.grid .card.pokemon-row.hunting:not(.caught) .row-sprite {
+  background:radial-gradient(circle, #286a94, #214561 70%, #1b344c);
+  box-shadow:inset 0 0 0 1px #438bb8;
+}
+.grid .card.pokemon-row.hunting:not(.caught) .row-status {
+  color:#e4f6ff; background:#126998; border:1px solid #67ccff;
+  font-weight:800;
+}
+.grid .card.pokemon-row.hunting:not(.caught):hover,
+.grid .card.pokemon-row.hunting:not(.caught):focus-visible {
+  background:linear-gradient(90deg, #215678, #263d55 65%, #293445) !important;
+  border-color:#79d4ff !important;
+}
 </style>
 </head>
 <body>
